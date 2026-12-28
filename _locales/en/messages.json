@@ -1,0 +1,296 @@
+{
+  "extensionDescription": {
+    "message": "Read and send your Nextcloud Talk messages from Firefox."
+  },
+  "menu": {
+    "message": "Menu"
+  },
+  "back": {
+    "message": "Back to conversations"
+  },
+  "openSidebar": {
+    "message": "Open in the sidebar"
+  },
+  "openInNextcloud": {
+    "message": "Open in Nextcloud"
+  },
+  "settings": {
+    "message": "Settings"
+  },
+  "searchPlaceholder": {
+    "message": "Search conversations or people"
+  },
+  "unreadFilter": {
+    "message": "Unread"
+  },
+  "joinCall": {
+    "message": "Join"
+  },
+  "callInProgress": {
+    "message": "Call in progress"
+  },
+  "markUnread": {
+    "message": "Mark as unread"
+  },
+  "addFavorite": {
+    "message": "Add to favorites"
+  },
+  "removeFavorite": {
+    "message": "Remove from favorites"
+  },
+  "clearHistory": {
+    "message": "Clear history"
+  },
+  "loadOlder": {
+    "message": "Load earlier messages"
+  },
+  "toBottom": {
+    "message": "Go to the latest message"
+  },
+  "cancel": {
+    "message": "Cancel"
+  },
+  "readOnly": {
+    "message": "You cannot write in this conversation."
+  },
+  "emoji": {
+    "message": "Insert an emoji"
+  },
+  "messagePlaceholder": {
+    "message": "Write a message…"
+  },
+  "send": {
+    "message": "Send"
+  },
+  "you": {
+    "message": "You"
+  },
+  "guest": {
+    "message": "Guest"
+  },
+  "newConversation": {
+    "message": "New conversation with"
+  },
+  "noResult": {
+    "message": "No results"
+  },
+  "allRead": {
+    "message": "Everything has been read"
+  },
+  "noConversation": {
+    "message": "No conversations yet. Search for someone to start one."
+  },
+  "loading": {
+    "message": "Loading…"
+  },
+  "noMessage": {
+    "message": "No messages yet"
+  },
+  "newMessages": {
+    "message": "New messages"
+  },
+  "react": {
+    "message": "React"
+  },
+  "reply": {
+    "message": "Reply"
+  },
+  "copy": {
+    "message": "Copy"
+  },
+  "copied": {
+    "message": "Message copied"
+  },
+  "edit": {
+    "message": "Edit"
+  },
+  "delete": {
+    "message": "Delete"
+  },
+  "edited": {
+    "message": "edited"
+  },
+  "retry": {
+    "message": "Not sent. Try again"
+  },
+  "replyTo": {
+    "message": "Reply to $FIRST$",
+    "placeholders": {
+      "first": {
+        "content": "$1"
+      }
+    }
+  },
+  "editing": {
+    "message": "Editing the message"
+  },
+  "messageTooOld": {
+    "message": "This message is further up in the history."
+  },
+  "confirmDelete": {
+    "message": "Delete this message for everyone?"
+  },
+  "confirmClear": {
+    "message": "Permanently delete all the messages of “$FIRST$” for every participant?",
+    "placeholders": {
+      "first": {
+        "content": "$1"
+      }
+    }
+  },
+  "reconnecting": {
+    "message": "Connection lost, trying again…"
+  },
+  "errorOffline": {
+    "message": "The server cannot be reached."
+  },
+  "errorForbidden": {
+    "message": "You are not allowed to do this."
+  },
+  "errorNotFound": {
+    "message": "This item no longer exists."
+  },
+  "errorTooLong": {
+    "message": "This message is too long."
+  },
+  "errorTooMany": {
+    "message": "Too many requests, wait a moment."
+  },
+  "errorMaintenance": {
+    "message": "The server is in maintenance."
+  },
+  "errorGeneric": {
+    "message": "The action failed."
+  },
+  "welcomeTitle": {
+    "message": "Welcome to Talk"
+  },
+  "welcomeText": {
+    "message": "Connect your Nextcloud account to find your conversations here."
+  },
+  "welcomeButton": {
+    "message": "Connect"
+  },
+  "expiredTitle": {
+    "message": "Session ended"
+  },
+  "expiredText": {
+    "message": "Your server no longer accepts this connection. Disconnect, then connect again."
+  },
+  "expiredButton": {
+    "message": "Open settings"
+  },
+  "permissionTitle": {
+    "message": "Permission needed"
+  },
+  "permissionText": {
+    "message": "Firefox must allow the extension to reach your Nextcloud server."
+  },
+  "permissionButton": {
+    "message": "Allow access"
+  },
+  "searchEmoji": {
+    "message": "Search an emoji"
+  },
+  "emoji_recent": {
+    "message": "Recent"
+  },
+  "emoji_people": {
+    "message": "Smileys and people"
+  },
+  "emoji_nature": {
+    "message": "Animals and nature"
+  },
+  "emoji_food": {
+    "message": "Food and drink"
+  },
+  "emoji_activities": {
+    "message": "Activities"
+  },
+  "emoji_travel": {
+    "message": "Travel and places"
+  },
+  "emoji_objects": {
+    "message": "Objects"
+  },
+  "emoji_symbols": {
+    "message": "Symbols"
+  },
+  "emoji_flags": {
+    "message": "Flags"
+  },
+  "notificationNewMessage": {
+    "message": "New message"
+  },
+  "account": {
+    "message": "Account"
+  },
+  "serverAddress": {
+    "message": "Address of your Nextcloud server"
+  },
+  "connect": {
+    "message": "Connect"
+  },
+  "connectHelp": {
+    "message": "A tab opens so you can sign in on your server. The extension never sees your password."
+  },
+  "insecure": {
+    "message": "This address is not encrypted: your messages could be read on the network."
+  },
+  "waiting": {
+    "message": "Approve the access in the tab that just opened."
+  },
+  "connected": {
+    "message": "Connected. Open Talk from the toolbar button."
+  },
+  "connectedAs": {
+    "message": "Connected as $FIRST$ on $SECOND$",
+    "placeholders": {
+      "first": {
+        "content": "$1"
+      },
+      "second": {
+        "content": "$2"
+      }
+    }
+  },
+  "disconnect": {
+    "message": "Disconnect"
+  },
+  "disconnected": {
+    "message": "Disconnected. The access was revoked on the server."
+  },
+  "disconnectedNotRevoked": {
+    "message": "Disconnected here, but the server could not be reached. Revoke “Nextcloud Talk” in the security settings of your account."
+  },
+  "errorAddress": {
+    "message": "This address is not valid."
+  },
+  "errorPermission": {
+    "message": "Without this permission the extension cannot reach your server."
+  },
+  "errorUnreachable": {
+    "message": "The server cannot be reached. Check the address."
+  },
+  "errorNotNextcloud": {
+    "message": "No Nextcloud server was found at this address."
+  },
+  "notifications": {
+    "message": "Notifications"
+  },
+  "notifyLabel": {
+    "message": "Notify me of new messages"
+  },
+  "notifyHelp": {
+    "message": "The level chosen for each conversation in Nextcloud is respected."
+  },
+  "previewLabel": {
+    "message": "Show the content of the message"
+  },
+  "pollLabel": {
+    "message": "Check for messages every"
+  },
+  "errorStorage": {
+    "message": "Firefox could not save the connection. Check the free disk space, then try again."
+  }
+}

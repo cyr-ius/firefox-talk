@@ -1,0 +1,5 @@
+node_modules/
+# Built and signed packages: attached to the GitHub releases instead.
+web-ext-artifacts/
+# Legacy web-ext file: the add-on ID is in manifest.json.
+.web-extension-id

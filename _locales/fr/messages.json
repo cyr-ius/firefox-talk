@@ -1,0 +1,296 @@
+{
+  "extensionDescription": {
+    "message": "Lisez et envoyez vos messages Nextcloud Talk depuis Firefox."
+  },
+  "menu": {
+    "message": "Menu"
+  },
+  "back": {
+    "message": "Retour aux conversations"
+  },
+  "openSidebar": {
+    "message": "Ouvrir dans le panneau latéral"
+  },
+  "openInNextcloud": {
+    "message": "Ouvrir dans Nextcloud"
+  },
+  "settings": {
+    "message": "Paramètres"
+  },
+  "searchPlaceholder": {
+    "message": "Conversation ou personne…"
+  },
+  "unreadFilter": {
+    "message": "Non lues"
+  },
+  "joinCall": {
+    "message": "Rejoindre"
+  },
+  "callInProgress": {
+    "message": "Appel en cours"
+  },
+  "markUnread": {
+    "message": "Marquer comme non lue"
+  },
+  "addFavorite": {
+    "message": "Ajouter aux favoris"
+  },
+  "removeFavorite": {
+    "message": "Retirer des favoris"
+  },
+  "clearHistory": {
+    "message": "Effacer l’historique"
+  },
+  "loadOlder": {
+    "message": "Charger les messages précédents"
+  },
+  "toBottom": {
+    "message": "Aller au dernier message"
+  },
+  "cancel": {
+    "message": "Annuler"
+  },
+  "readOnly": {
+    "message": "Vous ne pouvez pas écrire dans cette conversation."
+  },
+  "emoji": {
+    "message": "Insérer un emoji"
+  },
+  "messagePlaceholder": {
+    "message": "Écrire un message…"
+  },
+  "send": {
+    "message": "Envoyer"
+  },
+  "you": {
+    "message": "Vous"
+  },
+  "guest": {
+    "message": "Invité"
+  },
+  "newConversation": {
+    "message": "Nouvelle conversation avec"
+  },
+  "noResult": {
+    "message": "Aucun résultat"
+  },
+  "allRead": {
+    "message": "Tout est lu"
+  },
+  "noConversation": {
+    "message": "Aucune conversation. Recherchez une personne pour en démarrer une."
+  },
+  "loading": {
+    "message": "Chargement…"
+  },
+  "noMessage": {
+    "message": "Aucun message pour l’instant"
+  },
+  "newMessages": {
+    "message": "Nouveaux messages"
+  },
+  "react": {
+    "message": "Réagir"
+  },
+  "reply": {
+    "message": "Répondre"
+  },
+  "copy": {
+    "message": "Copier"
+  },
+  "copied": {
+    "message": "Message copié"
+  },
+  "edit": {
+    "message": "Modifier"
+  },
+  "delete": {
+    "message": "Supprimer"
+  },
+  "edited": {
+    "message": "modifié"
+  },
+  "retry": {
+    "message": "Non envoyé. Réessayer"
+  },
+  "replyTo": {
+    "message": "Réponse à $FIRST$",
+    "placeholders": {
+      "first": {
+        "content": "$1"
+      }
+    }
+  },
+  "editing": {
+    "message": "Modification du message"
+  },
+  "messageTooOld": {
+    "message": "Ce message se trouve plus haut dans l’historique."
+  },
+  "confirmDelete": {
+    "message": "Supprimer ce message pour tout le monde ?"
+  },
+  "confirmClear": {
+    "message": "Supprimer définitivement tous les messages de « $FIRST$ » pour tous les participants ?",
+    "placeholders": {
+      "first": {
+        "content": "$1"
+      }
+    }
+  },
+  "reconnecting": {
+    "message": "Connexion perdue, nouvelle tentative…"
+  },
+  "errorOffline": {
+    "message": "Le serveur est injoignable."
+  },
+  "errorForbidden": {
+    "message": "Vous n’avez pas l’autorisation de faire cela."
+  },
+  "errorNotFound": {
+    "message": "Cet élément n’existe plus."
+  },
+  "errorTooLong": {
+    "message": "Ce message est trop long."
+  },
+  "errorTooMany": {
+    "message": "Trop de requêtes, patientez un instant."
+  },
+  "errorMaintenance": {
+    "message": "Le serveur est en maintenance."
+  },
+  "errorGeneric": {
+    "message": "L’action a échoué."
+  },
+  "welcomeTitle": {
+    "message": "Bienvenue dans Talk"
+  },
+  "welcomeText": {
+    "message": "Connectez votre compte Nextcloud pour retrouver vos conversations ici."
+  },
+  "welcomeButton": {
+    "message": "Se connecter"
+  },
+  "expiredTitle": {
+    "message": "Session terminée"
+  },
+  "expiredText": {
+    "message": "Votre serveur n’accepte plus cette connexion. Déconnectez-vous, puis reconnectez-vous."
+  },
+  "expiredButton": {
+    "message": "Ouvrir les paramètres"
+  },
+  "permissionTitle": {
+    "message": "Autorisation nécessaire"
+  },
+  "permissionText": {
+    "message": "Firefox doit autoriser l’extension à joindre votre serveur Nextcloud."
+  },
+  "permissionButton": {
+    "message": "Autoriser l’accès"
+  },
+  "searchEmoji": {
+    "message": "Rechercher un emoji (en anglais)"
+  },
+  "emoji_recent": {
+    "message": "Récents"
+  },
+  "emoji_people": {
+    "message": "Smileys et personnes"
+  },
+  "emoji_nature": {
+    "message": "Animaux et nature"
+  },
+  "emoji_food": {
+    "message": "Nourriture et boissons"
+  },
+  "emoji_activities": {
+    "message": "Activités"
+  },
+  "emoji_travel": {
+    "message": "Voyages et lieux"
+  },
+  "emoji_objects": {
+    "message": "Objets"
+  },
+  "emoji_symbols": {
+    "message": "Symboles"
+  },
+  "emoji_flags": {
+    "message": "Drapeaux"
+  },
+  "notificationNewMessage": {
+    "message": "Nouveau message"
+  },
+  "account": {
+    "message": "Compte"
+  },
+  "serverAddress": {
+    "message": "Adresse de votre serveur Nextcloud"
+  },
+  "connect": {
+    "message": "Se connecter"
+  },
+  "connectHelp": {
+    "message": "Un onglet s’ouvre pour vous identifier sur votre serveur. L’extension ne voit jamais votre mot de passe."
+  },
+  "insecure": {
+    "message": "Cette adresse n’est pas chiffrée : vos messages pourraient être lus sur le réseau."
+  },
+  "waiting": {
+    "message": "Autorisez l’accès dans l’onglet qui vient de s’ouvrir."
+  },
+  "connected": {
+    "message": "Connexion réussie. Ouvrez Talk depuis le bouton de la barre d’outils."
+  },
+  "connectedAs": {
+    "message": "Connecté en tant que $FIRST$ sur $SECOND$",
+    "placeholders": {
+      "first": {
+        "content": "$1"
+      },
+      "second": {
+        "content": "$2"
+      }
+    }
+  },
+  "disconnect": {
+    "message": "Se déconnecter"
+  },
+  "disconnected": {
+    "message": "Déconnecté. L’accès a été révoqué sur le serveur."
+  },
+  "disconnectedNotRevoked": {
+    "message": "Déconnecté ici, mais le serveur n’a pas pu révoquer l’accès. Révoquez « Nextcloud Talk » dans les paramètres de sécurité de votre compte."
+  },
+  "errorAddress": {
+    "message": "Cette adresse n’est pas valide."
+  },
+  "errorPermission": {
+    "message": "Sans cette autorisation, l’extension ne peut pas joindre votre serveur."
+  },
+  "errorUnreachable": {
+    "message": "Le serveur est injoignable. Vérifiez l’adresse."
+  },
+  "errorNotNextcloud": {
+    "message": "Aucun serveur Nextcloud n’a été trouvé à cette adresse."
+  },
+  "notifications": {
+    "message": "Notifications"
+  },
+  "notifyLabel": {
+    "message": "M’avertir des nouveaux messages"
+  },
+  "notifyHelp": {
+    "message": "Le niveau choisi pour chaque conversation dans Nextcloud est respecté."
+  },
+  "previewLabel": {
+    "message": "Afficher le contenu du message"
+  },
+  "pollLabel": {
+    "message": "Vérifier les messages toutes les"
+  },
+  "errorStorage": {
+    "message": "Firefox n’a pas pu enregistrer la connexion. Vérifiez l’espace disque disponible, puis réessayez."
+  }
+}

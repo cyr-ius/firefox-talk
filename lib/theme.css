@@ -1,0 +1,43 @@
+/* Colours and controls shared by the panel and the options page. */
+:root {
+  color-scheme: light dark;
+  --primary: light-dark(#00679e, #3aa0d8);
+  --on-primary: light-dark(#fff, #06202e);
+  --bg: light-dark(#fff, #1b1c1e);
+  --bg-soft: light-dark(#f2f4f6, #292b2e);
+  --bg-hover: light-dark(#e8ecef, #34373b);
+  --own: light-dark(#d9ecf7, #14425a);
+  --text: light-dark(#1d2226, #eceef0);
+  --muted: light-dark(#5a646c, #a3acb3);
+  --border: light-dark(#dce1e5, #3a3d41);
+  --danger: light-dark(#c9282d, #ff8a8a);
+  --success: light-dark(#23713a, #7fd397);
+  --shadow: 0 4px 18px light-dark(#0003, #000a);
+  accent-color: var(--primary);
+  font: 14px/1.4 system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--text); }
+h1, h2, p, ol { margin: 0; padding: 0; }
+
+button, input, textarea, select { font: inherit; color: inherit; }
+button {
+  padding: 7px 14px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--bg-soft);
+  cursor: pointer;
+}
+button:hover { background: var(--bg-hover); }
+button:disabled { opacity: .45; cursor: default; }
+button.primary { background: var(--primary); color: var(--on-primary); font-weight: 600; }
+button.primary:hover:not(:disabled) { filter: brightness(1.1); }
+button.primary.danger { background: #c9282d; color: #fff; }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+a { color: var(--primary); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

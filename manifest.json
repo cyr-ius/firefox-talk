@@ -1,0 +1,56 @@
+{
+  "manifest_version": 3,
+  "name": "Nextcloud Talk",
+  "version": "3.0.0",
+  "description": "__MSG_extensionDescription__",
+  "default_locale": "en",
+  "icons": {
+    "48": "icons/talk-48.png",
+    "32": "icons/talk-32.png"
+  },
+  "permissions": ["storage", "notifications", "alarms"],
+  "optional_host_permissions": ["http://*/*", "https://*/*"],
+  "action": {
+    "default_icon": {
+      "32": "icons/talk-32.png"
+    },
+    "default_title": "Talk",
+    "default_popup": "popup/talk.html?view=popup"
+  },
+  "sidebar_action": {
+    "default_icon": {
+      "32": "icons/talk-32.png"
+    },
+    "default_title": "Talk",
+    "default_panel": "popup/talk.html?view=sidebar",
+    "open_at_install": false
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+T"
+      }
+    }
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "background": {
+    "scripts": ["background/background.js"],
+    "type": "module"
+  },
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; script-src 'self'; object-src 'none'; img-src 'self' blob:; connect-src http: https:; base-uri 'none'; form-action 'none'"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "nextcloud@talk",
+      "strict_min_version": "128.0",
+      "update_url": "https://github.com/cyr-ius/firefox-talk/releases/latest/download/updates.json",
+      "data_collection_permissions": {
+        "required": ["authenticationInfo", "personalCommunications"]
+      }
+    }
+  }
+}
