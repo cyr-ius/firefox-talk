@@ -292,5 +292,8 @@
   },
   "errorStorage": {
     "message": "Firefox could not save the connection. Check the free disk space, then try again."
+  },
+  "privacy": {
+    "message": "Your credentials and messages are only sent to the Nextcloud server entered above. The developer receives no data."
   }
 }

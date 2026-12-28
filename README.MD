@@ -1,7 +1,16 @@
 # Nextcloud Talk pour Firefox
 
 Extension Firefox pour lire et envoyer ses messages [Nextcloud Talk](https://nextcloud.com/talk/)
-depuis la barre d'outils ou le panneau latéral. Firefox 128 ou plus récent.
+depuis la barre d'outils ou le panneau latéral. Firefox 140 ou plus récent.
+
+## Données
+
+Vos identifiants et vos messages ne sont envoyés qu'au serveur Nextcloud saisi dans les paramètres
+de l'extension. Le développeur ne reçoit aucune donnée.
+
+Firefox parle pourtant de « collecte », car Mozilla désigne ainsi
+[tout envoi hors du navigateur](https://extensionworkshop.com/documentation/develop/firefox-builtin-data-consent/),
+même vers le serveur de l'utilisateur.
 
 ## Développer
 
