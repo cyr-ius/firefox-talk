@@ -304,5 +304,41 @@
   },
   "notificationTest": {
     "message": "Les notifications fonctionnent."
+  },
+  "newRoom": {
+    "message": "Nouvelle conversation"
+  },
+  "roomName": {
+    "message": "Nom"
+  },
+  "roomMembers": {
+    "message": "Participants"
+  },
+  "memberPlaceholder": {
+    "message": "Ajouter une personne…"
+  },
+  "removeMember": {
+    "message": "Retirer $1"
+  },
+  "roomPublic": {
+    "message": "Accessible à toute personne ayant le lien, même sans compte"
+  },
+  "roomPassword": {
+    "message": "Mot de passe pour les invités"
+  },
+  "createRoom": {
+    "message": "Créer"
+  },
+  "copyLink": {
+    "message": "Copier le lien"
+  },
+  "linkCopied": {
+    "message": "Lien copié"
+  },
+  "membersRefused": {
+    "message": "Conversation créée, mais ces personnes n’ont pas pu être ajoutées : $1"
+  },
+  "errorPassword": {
+    "message": "Le serveur a refusé ce mot de passe. Essayez-en un plus long ou plus complexe."
   }
 }

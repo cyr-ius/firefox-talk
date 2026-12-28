@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
+import { TalkClient } from "../lib/api.js";
 import { plainText, safeUrl } from "../lib/richtext.js";
 import { canPost, detectNews, isModerator, sortRooms, unreadTotal } from "../lib/rooms.js";
 import { normalizeServer, originPattern } from "../lib/settings.js";
@@ -66,4 +67,22 @@ test("notifications follow the level of the conversation", () => {
   assert.equal(announced({ type: 1, notificationLevel: 3 }), 0, "never");
   assert.equal(announced({ type: 1 }, { a: { id: 10, mention: false } }), 0, "already seen");
   assert.equal(announced({ type: 1, actorId: "alice" }), 0, "own message");
+});
+
+test("createRoom sends the type, and a password only for a public conversation", async (context) => {
+  const sent = [];
+  context.mock.method(globalThis, "fetch", async (url, { method, body }) => {
+    sent.push({ path: url.pathname, method, body: JSON.parse(body) });
+    return Response.json({ ocs: { data: { token: "abc" } } }, { status: 201 });
+  });
+  const client = new TalkClient({ url: "https://example.com", username: "me", password: "secret" });
+  assert.equal((await client.createRoom({ name: "Team", isPublic: false, password: "x" })).token, "abc");
+  await client.createRoom({ name: "Open", isPublic: true, password: "x" });
+  await client.addParticipant("abc", "alice");
+  const path = "/ocs/v2.php/apps/spreed/api/v4/room";
+  assert.deepEqual(sent, [
+    { path, method: "POST", body: { roomType: 2, roomName: "Team" } },
+    { path, method: "POST", body: { roomType: 3, roomName: "Open", password: "x" } },
+    { path: `${path}/abc/participants`, method: "POST", body: { newParticipant: "alice", source: "users" } },
+  ]);
 });
