@@ -8,7 +8,6 @@ export default {
     "web-ext-artifacts",
     "icons/screenshot*",
     "tests",
-    "scripts",
     "package.json",
     "package-lock.json",
     "release-please-config.json",
