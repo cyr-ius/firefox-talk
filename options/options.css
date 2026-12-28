@@ -14,3 +14,4 @@ select { padding: 5px 8px; border: 1px solid var(--border); border-radius: 8px; 
 #message { margin-top: 12px; }
 #message.error { color: var(--danger); }
 #message.success { color: var(--success); }
+#privacy { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }

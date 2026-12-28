@@ -292,5 +292,8 @@
   },
   "errorStorage": {
     "message": "Firefox n’a pas pu enregistrer la connexion. Vérifiez l’espace disque disponible, puis réessayez."
+  },
+  "privacy": {
+    "message": "Vos identifiants et vos messages ne sont envoyés qu’au serveur Nextcloud saisi ci-dessus. Le développeur ne reçoit aucune donnée."
   }
 }
