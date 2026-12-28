@@ -5,11 +5,18 @@
   "description": "__MSG_extensionDescription__",
   "default_locale": "en",
   "icons": {
-    "48": "icons/talk-48.png",
-    "32": "icons/talk-32.png"
+    "32": "icons/talk-32.png",
+    "48": "icons/talk-48.png"
   },
-  "permissions": ["storage", "notifications", "alarms"],
-  "optional_host_permissions": ["http://*/*", "https://*/*"],
+  "permissions": [
+    "storage",
+    "notifications",
+    "alarms"
+  ],
+  "optional_host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
   "action": {
     "default_icon": {
       "32": "icons/talk-32.png"
@@ -37,7 +44,9 @@
     "open_in_tab": true
   },
   "background": {
-    "scripts": ["background/background.js"],
+    "scripts": [
+      "background/background.js"
+    ],
     "type": "module"
   },
   "content_security_policy": {
@@ -49,7 +58,10 @@
       "strict_min_version": "128.0",
       "update_url": "https://github.com/cyr-ius/firefox-talk/releases/latest/download/updates.json",
       "data_collection_permissions": {
-        "required": ["authenticationInfo", "personalCommunications"]
+        "required": [
+          "authenticationInfo",
+          "personalCommunications"
+        ]
       }
     }
   }
