@@ -929,6 +929,11 @@ async function start() {
 browser.storage.onChanged.addListener((changes, area) => {
   if (area === "local" && (changes.password || changes.url)) location.reload();
 });
+// Click on a notification while the sidebar is open.
+browser.runtime.onMessage.addListener((message, sender) => {
+  if (sender.id !== browser.runtime.id || message?.type !== "open" || !client || VIEW === "popup") return;
+  refreshRooms().then(() => chat?.token !== message.token && openRoom(message.token), report);
+});
 browser.permissions.onAdded.addListener(() => {
   if (!$("#setup").hidden) location.reload();
 });

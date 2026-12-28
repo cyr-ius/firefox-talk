@@ -295,5 +295,14 @@
   },
   "privacy": {
     "message": "Your credentials and messages are only sent to the Nextcloud server entered above. The developer receives no data."
+  },
+  "testNotification": {
+    "message": "Test the notifications"
+  },
+  "testHelp": {
+    "message": "Notification sent. If nothing appeared, check “Do Not Disturb” and the notifications of Firefox in the settings of your system."
+  },
+  "notificationTest": {
+    "message": "Notifications are working."
   }
 }
