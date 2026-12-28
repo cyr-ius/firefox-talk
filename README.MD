@@ -3,6 +3,8 @@
 Extension Firefox pour lire et envoyer ses messages [Nextcloud Talk](https://nextcloud.com/talk/)
 depuis la barre d'outils ou le panneau latéral. Firefox 140 ou plus récent.
 
+**[Installer depuis addons.mozilla.org](https://addons.mozilla.org/firefox/addon/nextcloud-talk/)**
+
 ## Données
 
 Vos identifiants et vos messages ne sont envoyés qu'au serveur Nextcloud saisi dans les paramètres
@@ -30,20 +32,18 @@ une version, `feat!:` une version majeure.
 
 1. Ouvrir une pull request de `dev` vers `main` et la merger (merge commit).
 2. Release Please ouvre sa pull request de release : la merger.
-3. Le tag lance `publish.yml` : vérifications, signature par Mozilla (hors catalogue), puis
-   release GitHub avec le XPI signé et `updates.json`.
+3. Le tag lance `publish.yml` : vérifications, envoi de la version à addons.mozilla.org, puis
+   release GitHub.
+4. Mozilla valide la version, puis Firefox met à jour les copies installées.
 
-Firefox lit `updates.json` dans la dernière release (`update_url` du manifeste) pour mettre à
-jour les copies installées. Le dépôt doit donc être public.
-
-Mozilla ne signe une version qu'une fois : si une étape échoue après la signature, relancer
+Mozilla n'accepte une version qu'une fois : si une étape échoue après l'envoi, relancer
 uniquement les jobs en échec.
 
 ### Réglages du dépôt
 
 | Réglage | Usage |
 | --- | --- |
-| `AMO_JWT_ISSUER`, `AMO_JWT_SECRET` (secrets de l'environnement `release`) | [Clés d'API Mozilla](https://addons.mozilla.org/developers/addon/api/key/) pour la signature |
+| `AMO_JWT_ISSUER`, `AMO_JWT_SECRET` (secrets de l'environnement `release`) | [Clés d'API Mozilla](https://addons.mozilla.org/developers/addon/api/key/) pour l'envoi des versions |
 | `DEV_SYNC_KEY` (secret) et deploy key en écriture | Report des releases sur `dev` |
 | Rulesets `Protect` (`main`) et `dev` | Check requis : `ci / frontend` |
 
