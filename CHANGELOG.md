@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.1.1](https://github.com/cyr-ius/firefox-talk/compare/3.1.0...3.1.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* publish the updates on addons.mozilla.org ([8c5fc92](https://github.com/cyr-ius/firefox-talk/commit/8c5fc92c24725bf6398449064c98716320f66bd5))
+* publish the updates on addons.mozilla.org ([cdee647](https://github.com/cyr-ius/firefox-talk/commit/cdee64711ef2ba0bbacf5903a297c4723071e9dd))
+
 ## [3.1.0](https://github.com/cyr-ius/firefox-talk/compare/3.0.0...3.1.0) (2026-12-28)
 
 
