@@ -10,7 +10,7 @@ svg { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; s
 .status { padding: 6px 12px; background: light-dark(#fff1d6, #4b3a14); font-size: 13px; text-align: center; }
 
 .bar { display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 6px 8px 6px 14px; border-bottom: 1px solid var(--border); }
-#chat .bar { padding-left: 4px; }
+#chat .bar, #create .bar { padding-left: 4px; }
 .bar h1 { flex: 1; min-width: 0; font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 .icon { position: relative; flex: none; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border-radius: 50%; background: none; }
@@ -56,6 +56,19 @@ svg { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; s
 .avatar { flex: none; position: relative; display: grid; place-items: center; width: 40px; height: 40px; overflow: hidden; border-radius: 50%; background: hsl(var(--hue) 45% 42%); color: #fff; font-weight: 600; user-select: none; }
 .avatar.small { width: 32px; height: 32px; font-size: 13px; }
 .avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: var(--bg); }
+
+/* New conversation */
+#create-form { display: flex; flex-direction: column; gap: 8px; padding: 14px; }
+#create-form label { font-size: 13px; font-weight: 600; }
+#create-form input:not([type="checkbox"]) { width: 100%; padding: 7px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg-soft); }
+#create-form .check { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-weight: 400; }
+#room-password-field label { display: block; margin-bottom: 8px; }
+#create-submit { margin-top: 10px; }
+.members { display: flex; flex-wrap: wrap; gap: 6px; }
+.members:empty { display: none; }
+.members button { display: flex; align-items: center; gap: 6px; max-width: 100%; padding: 4px 10px; border-radius: 16px; background: var(--own); font-size: 13px; }
+.members span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.members svg { width: 13px; height: 13px; }
 
 /* Messages */
 #scroller { padding: 8px 12px 12px; outline: 0; }

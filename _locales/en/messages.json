@@ -295,5 +295,50 @@
   },
   "privacy": {
     "message": "Your credentials and messages are only sent to the Nextcloud server entered above. The developer receives no data."
+  },
+  "testNotification": {
+    "message": "Test the notifications"
+  },
+  "testHelp": {
+    "message": "Notification sent. If nothing appeared, check “Do Not Disturb” and the notifications of Firefox in the settings of your system."
+  },
+  "notificationTest": {
+    "message": "Notifications are working."
+  },
+  "newRoom": {
+    "message": "New conversation"
+  },
+  "roomName": {
+    "message": "Name"
+  },
+  "roomMembers": {
+    "message": "Participants"
+  },
+  "memberPlaceholder": {
+    "message": "Add a person…"
+  },
+  "removeMember": {
+    "message": "Remove $1"
+  },
+  "roomPublic": {
+    "message": "Anyone with the link can join, even without an account"
+  },
+  "roomPassword": {
+    "message": "Password for guests"
+  },
+  "createRoom": {
+    "message": "Create"
+  },
+  "copyLink": {
+    "message": "Copy the link"
+  },
+  "linkCopied": {
+    "message": "Link copied"
+  },
+  "membersRefused": {
+    "message": "Conversation created, but these people could not be added: $1"
+  },
+  "errorPassword": {
+    "message": "The server refused this password. Try a longer or more complex one."
   }
 }

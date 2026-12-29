@@ -26,6 +26,8 @@
       <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></symbol>
       <symbol id="i-unread" viewBox="0 0 24 24"><path d="M13 5H4v13h16v-7M4 6l8 7 3-2.5"/><circle cx="19" cy="6" r="2"/></symbol>
       <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A15 15 0 0 1 4 5a1 1 0 0 1 1-1z"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></symbol>
       <symbol id="i-sidebar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M9 5v14"/></symbol>
       <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
     </svg>
@@ -42,6 +44,7 @@
     <main id="list" class="view" hidden>
       <header class="bar">
         <h1>Talk</h1>
+        <button id="new-room" class="icon" data-i18n-label="newRoom" hidden><svg><use href="#i-plus"/></svg></button>
         <button class="icon" popovertarget="list-menu" data-i18n-label="menu"><svg><use href="#i-more"/></svg></button>
       </header>
       <div id="list-menu" class="menu" popover>
@@ -56,6 +59,27 @@
       <div id="rooms" class="scroll"></div>
     </main>
 
+    <main id="create" class="view" hidden>
+      <header class="bar">
+        <button id="create-back" class="icon" data-i18n-label="back"><svg><use href="#i-back"/></svg></button>
+        <h1 data-i18n="newRoom"></h1>
+      </header>
+      <form id="create-form" class="scroll">
+        <label for="room-name" data-i18n="roomName"></label>
+        <input id="room-name" maxlength="255" autocomplete="off" required>
+        <label for="member-search" data-i18n="roomMembers"></label>
+        <div id="members" class="members"></div>
+        <input id="member-search" type="search" autocomplete="off" data-i18n-placeholder="memberPlaceholder">
+        <div id="member-results"></div>
+        <label class="check"><input id="room-public" type="checkbox"><span data-i18n="roomPublic"></span></label>
+        <div id="room-password-field" hidden>
+          <label for="room-password" data-i18n="roomPassword"></label>
+          <input id="room-password" type="password" autocomplete="new-password">
+        </div>
+        <button id="create-submit" class="primary" data-i18n="createRoom"></button>
+      </form>
+    </main>
+
     <main id="chat" class="view" hidden>
       <header class="bar">
         <button id="back" class="icon" data-i18n-label="back"><svg><use href="#i-back"/></svg><span id="other-unread" class="count" hidden></span></button>
@@ -68,6 +92,7 @@
         <button id="favorite"><svg><use href="#i-star"/></svg><span></span></button>
         <button id="mark-unread"><svg><use href="#i-unread"/></svg><span data-i18n="markUnread"></span></button>
         <button id="open-room"><svg><use href="#i-external"/></svg><span data-i18n="openInNextcloud"></span></button>
+        <button id="copy-link"><svg><use href="#i-link"/></svg><span data-i18n="copyLink"></span></button>
         <button id="clear" class="danger"><svg><use href="#i-trash"/></svg><span data-i18n="clearHistory"></span></button>
       </div>
       <div id="scroller" class="scroll" tabindex="-1">

@@ -66,10 +66,36 @@ async function checkMessages() {
 browser.notifications.onClicked.addListener(async (id) => {
   if (!id.startsWith("room:")) return;
   browser.notifications.clear(id);
-  const settings = await loadSettings();
-  if (!isConfigured(settings)) return;
-  browser.tabs.create({ url: new TalkClient(settings).callUrl(id.slice("room:".length)) });
+  await openConversation(id.slice("room:".length));
 });
+
+/** Shows a conversation in the sidebar if it is open, else in the popup. */
+async function openConversation(token) {
+  await saveSettings({ room_id: token }); // the panel starts on this conversation
+  const target = await browser.windows.getLastFocused({ windowTypes: ["normal"] }).catch(() => null);
+  if (target) {
+    await browser.windows.update(target.id, { focused: true });
+    if (await browser.sidebarAction.isOpen({ windowId: target.id })) {
+      await browser.runtime.sendMessage({ type: "open", token }).catch(() => {});
+      return;
+    }
+    try {
+      await browser.action.openPopup({ windowId: target.id });
+      return;
+    } catch {
+      // Older versions of Firefox only allow it after a click on the page.
+    }
+  }
+  await browser.windows.create({ url: "/popup/talk.html?view=window", type: "popup", width: 440, height: 640 });
+}
+
+const testNotification = () =>
+  browser.notifications.create("test", {
+    type: "basic",
+    iconUrl: browser.runtime.getURL("icons/talk-48.png"),
+    title: "Nextcloud Talk",
+    message: t("notificationTest"),
+  });
 
 // --- Connection ---
 
@@ -179,6 +205,7 @@ const handlers = {
   connect: ({ address }, sender) => connect(address, sender.tab?.id),
   cancelLogin: endLogin,
   disconnect,
+  testNotification,
 };
 
 browser.runtime.onMessage.addListener(async (request, sender) => {

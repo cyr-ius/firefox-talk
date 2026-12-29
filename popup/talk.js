@@ -1,5 +1,5 @@
 // Panel shown in the toolbar popup and in the sidebar.
-import { TalkClient } from "../lib/api.js";
+import { RoomType, TalkClient } from "../lib/api.js";
 import { formatDay, formatFull, formatShort, formatTime, t, translatePage } from "../lib/i18n.js";
 import { plainText, renderMessage } from "../lib/richtext.js";
 import { canPost, isModerator, showBadge, sortRooms } from "../lib/rooms.js";
@@ -20,6 +20,7 @@ const SILENT_EVENTS = new Set([
 
 let client;
 let features = new Set();
+let conversations = {}; // server rules about the conversations
 let rooms = [];
 let chat = null; // state of the open conversation, see openRoom()
 
@@ -54,7 +55,7 @@ function iconButton(name, label, onClick) {
 }
 
 function show(view) {
-  for (const id of ["setup", "list", "chat"]) $(`#${id}`).hidden = id !== view;
+  for (const id of ["setup", "list", "create", "chat"]) $(`#${id}`).hidden = id !== view;
 }
 
 let statusTimer;
@@ -280,6 +281,123 @@ function showList() {
   refreshRooms().catch(report);
 }
 
+// --- New conversation ---
+
+let members = [];
+let found = [];
+let memberSearch;
+
+function renderMembers() {
+  $("#members").replaceChildren(...members.map((member) => {
+    const button = create("button", "", create("span", "", member.label), icon("close"));
+    button.type = "button";
+    button.title = t("removeMember", member.label);
+    button.setAttribute("aria-label", button.title);
+    button.addEventListener("click", () => {
+      members = members.filter(({ id }) => id !== member.id);
+      renderMembers();
+      $("#member-search").focus();
+    });
+    return button;
+  }));
+  const chosen = new Set(members.map(({ id }) => id));
+  $("#member-results").replaceChildren(...found.filter(({ id }) => !chosen.has(id)).map((contact) => {
+    const button = create("button", "room contact", avatar(contact.label, client.userAvatarPath(contact.id)), create("span", "name", contact.label));
+    button.type = "button";
+    button.addEventListener("click", () => {
+      members.push(contact);
+      clearMemberSearch();
+      $("#member-search").focus();
+    });
+    return button;
+  }));
+}
+
+function clearMemberSearch() {
+  memberSearch?.abort();
+  found = [];
+  $("#member-search").value = "";
+  renderMembers();
+}
+
+function renderPassword() {
+  const visible = $("#room-public").checked && features.has("conversation-creation-password");
+  $("#room-password-field").hidden = !visible;
+  $("#room-password").required = visible && Boolean(conversations["force-passwords"]);
+}
+
+$("#new-room").addEventListener("click", () => {
+  $("#create-form").reset();
+  members = [];
+  clearMemberSearch();
+  renderPassword();
+  show("create");
+  $("#room-name").focus();
+});
+$("#create-back").addEventListener("click", showList);
+$("#room-public").addEventListener("change", renderPassword);
+$("#member-search").addEventListener("input", () => {
+  memberSearch?.abort();
+  const query = $("#member-search").value.trim();
+  if (query.length < 2) {
+    found = [];
+    renderMembers();
+    return;
+  }
+  const controller = (memberSearch = new AbortController());
+  setTimeout(async () => {
+    if (controller.signal.aborted) return;
+    try {
+      const people = await client.searchUsers(query, controller.signal);
+      if (controller.signal.aborted) return;
+      found = people;
+      renderMembers();
+    } catch (error) {
+      report(error);
+    }
+  }, 250);
+});
+$("#member-search").addEventListener("keydown", (event) => {
+  if (event.key !== "Enter") return;
+  event.preventDefault(); // picks a person instead of submitting the form
+  $("#member-results button")?.click();
+});
+$("#create-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const name = $("#room-name").value.trim();
+  if (!name) {
+    $("#room-name").value = "";
+    $("#room-name").reportValidity();
+    return;
+  }
+  const isPublic = $("#room-public").checked;
+  const password = $("#room-password-field").hidden ? "" : $("#room-password").value;
+  const invited = [...members];
+  $("#create-submit").disabled = true;
+  setStatus(null);
+  try {
+    const room = await client.createRoom({ name, isPublic, password });
+    // The conversation exists from here on: a refused participant must not hide it.
+    const refused = [];
+    for (const member of invited) {
+      try {
+        await client.addParticipant(room.token, member.id);
+      } catch {
+        refused.push(member.label);
+      }
+    }
+    rooms = [room, ...rooms.filter(({ token }) => token !== room.token)];
+    if (!$("#create").hidden) openRoom(room.token);
+    else if (!$("#list").hidden) renderRooms();
+    if (refused.length) setStatus(t("membersRefused", refused.join(", ")), 10);
+  } catch (error) {
+    if (error.status === 400 && password) setStatus(t("errorPassword"), 6);
+    else report(error);
+  } finally {
+    $("#create-submit").disabled = false;
+  }
+});
+
 // --- Conversation ---
 
 function closeRoom() {
@@ -322,11 +440,12 @@ async function openRoom(token) {
   setInput(draft);
   $("#input").focus();
 
+  let failed = false;
   for (;;) {
     try {
       const page = await client.history(token, { signal: controller.signal });
       if (chat !== current) return;
-      setStatus(null);
+      if (failed) setStatus(null);
       $("#empty").textContent = t("noMessage");
       page.messages.forEach(store);
       current.offset = page.offset;
@@ -341,6 +460,7 @@ async function openRoom(token) {
     } catch (error) {
       if (chat !== current || error.name === "AbortError" || report(error)) return;
       if (error.status !== 0 && error.status < 500) return showList();
+      failed = true;
       await pause(5000);
       if (chat !== current) return;
     }
@@ -428,6 +548,7 @@ function renderHeader() {
   }
   $("#join-call").hidden = !room.hasCall;
   $("#favorite span").textContent = t(room.isFavorite ? "removeFavorite" : "addFavorite");
+  $("#copy-link").hidden = room.type !== RoomType.PUBLIC;
   $("#mark-unread").hidden = !features.has("chat-unread");
   $("#clear").hidden = !(isModerator(room) && features.has("clear-history"));
   const writable = canPost(room);
@@ -853,6 +974,14 @@ function mentionKey(event) {
 $("#back").addEventListener("click", showList);
 $("#open-room").addEventListener("click", () => openTab(client.callUrl(chat.token)));
 $("#join-call").addEventListener("click", () => openTab(client.callUrl(chat.token)));
+$("#copy-link").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(client.callUrl(chat.token));
+    setStatus(t("linkCopied"), 3);
+  } catch (error) {
+    report(error);
+  }
+});
 $("#favorite").addEventListener("click", async () => {
   try {
     await client.setFavorite(chat.token, !chat.room.isFavorite);
@@ -902,7 +1031,7 @@ async function start() {
   setStatus(t("loading"));
   for (;;) {
     try {
-      [features, rooms] = await Promise.all([client.features(), client.rooms()]);
+      [{ features, conversations }, rooms] = await Promise.all([client.capabilities(), client.rooms()]);
       break;
     } catch (error) {
       if (report(error)) return;
@@ -911,6 +1040,8 @@ async function start() {
     }
   }
   setStatus(null);
+  // Older servers do not tell: they answer 403 when it is not allowed.
+  $("#new-room").hidden = conversations["can-create"] === false;
   showBadge(rooms);
   if (rooms.some(({ token }) => token === settings.room_id)) openRoom(settings.room_id);
   else {
@@ -928,6 +1059,11 @@ async function start() {
 // The sidebar outlives a (dis)connection made in the options page.
 browser.storage.onChanged.addListener((changes, area) => {
   if (area === "local" && (changes.password || changes.url)) location.reload();
+});
+// Click on a notification while the sidebar is open.
+browser.runtime.onMessage.addListener((message, sender) => {
+  if (sender.id !== browser.runtime.id || message?.type !== "open" || !client || VIEW === "popup") return;
+  refreshRooms().then(() => chat?.token !== message.token && openRoom(message.token), report);
 });
 browser.permissions.onAdded.addListener(() => {
   if (!$("#setup").hidden) location.reload();

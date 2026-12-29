@@ -68,6 +68,11 @@ $("#disconnect").addEventListener("click", async () => {
   notice(t(revoked ? "disconnected" : "disconnectedNotRevoked"), revoked ? "success" : "error");
 });
 
+$("#test").addEventListener("click", async () => {
+  await browser.runtime.sendMessage({ type: "testNotification" });
+  $("#test-help").hidden = false;
+});
+
 for (const id of ["notify", "notifyPreview"]) {
   $(`#${id}`).addEventListener("change", ({ target }) => saveSettings({ [id]: target.checked }));
 }
