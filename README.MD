@@ -1,65 +1,66 @@
-# Nextcloud Talk pour Firefox
+# Nextcloud Talk for Firefox
 
-Extension Firefox pour lire et envoyer ses messages [Nextcloud Talk](https://nextcloud.com/talk/)
-depuis la barre d'outils ou le panneau latéral. Firefox 140 ou plus récent.
+English | [Français](README.fr.md)
 
-**[Installer depuis addons.mozilla.org](https://addons.mozilla.org/firefox/addon/nextcloud-talk/)**
+Firefox extension to read and send your [Nextcloud Talk](https://nextcloud.com/talk/) messages
+from the toolbar or the sidebar. Firefox 140 or later.
 
-![Liste des conversations, conversation ouverte et création d'une conversation](icons/screenshot.png)
+**[Install from addons.mozilla.org](https://addons.mozilla.org/firefox/addon/nextcloud-talk/)**
 
-## Fonctions
+![Conversation list, open conversation and creation of a conversation](icons/screenshot.png)
 
-- **Conversations** : recherche, filtre des non lues, favoris et brouillons.
-- **Messages** : réponses, mentions, réactions, modification et suppression.
-- **Création** : le bouton « + » crée une conversation de groupe, ou publique avec un accès par
-  lien et un mot de passe si le serveur le permet. Il est masqué si l'administrateur réserve la
-  création à d'autres groupes.
-- **Partage** : « Copier le lien » dans le menu des conversations publiques.
-- **Notifications** : un clic ouvre la conversation dans l'extension. Un bouton des paramètres
-  permet de les tester.
-- **Raccourci** : `Alt+Maj+T` ouvre l'extension.
+## Features
 
-## Données
+- **Conversations**: search, unread filter, favorites and drafts.
+- **Messages**: replies, mentions, reactions, editing and deletion.
+- **Creation**: the “+” button creates a group conversation, or a public one that anyone with the
+  link can join, with a password if the server allows it. It is hidden if the administrator
+  restricts creation to other groups.
+- **Sharing**: “Copy the link” in the menu of public conversations.
+- **Notifications**: a click opens the conversation in the extension. A button in the settings
+  lets you test them.
+- **Shortcut**: `Alt+Shift+T` opens the extension.
 
-Vos identifiants et vos messages ne sont envoyés qu'au serveur Nextcloud saisi dans les paramètres
-de l'extension. Le développeur ne reçoit aucune donnée.
+## Data
 
-Firefox parle pourtant de « collecte », car Mozilla désigne ainsi
-[tout envoi hors du navigateur](https://extensionworkshop.com/documentation/develop/firefox-builtin-data-consent/),
-même vers le serveur de l'utilisateur.
+Your credentials and messages are only sent to the Nextcloud server entered in the settings of the
+extension. The developer receives no data.
 
-## Développer
+Firefox still mentions data “collection”, because Mozilla uses this word for
+[anything sent outside the browser](https://extensionworkshop.com/documentation/develop/firefox-builtin-data-consent/),
+even to the user's own server.
+
+## Development
 
 ```bash
 npm ci
-npm start        # Firefox avec l'extension chargée
-npm run lint     # vérification du manifeste et du code par web-ext
-npm test         # tests unitaires
-npm run build    # paquet non signé dans web-ext-artifacts/
+npm start        # Firefox with the extension loaded
+npm run lint     # manifest and code checks by web-ext
+npm test         # unit tests
+npm run build    # unsigned package in web-ext-artifacts/
 ```
 
-Le développement se fait sur `dev`, avec des messages
-[Conventional Commits](https://www.conventionalcommits.org/) : `fix:` et `feat:` déclenchent
-une version, `feat!:` une version majeure.
+Development happens on `dev`, with
+[Conventional Commits](https://www.conventionalcommits.org/) messages: `fix:` and `feat:` trigger
+a release, `feat!:` a major one.
 
-## Publier
+## Release
 
-1. Ouvrir une pull request de `dev` vers `main` et la merger (merge commit).
-2. Release Please ouvre sa pull request de release : la merger.
-3. Le tag lance `publish.yml` : vérifications, envoi de la version à addons.mozilla.org, puis
-   release GitHub.
-4. Mozilla valide la version, puis Firefox met à jour les copies installées.
+1. Open a pull request from `dev` to `main` and merge it (merge commit).
+2. Release Please opens its release pull request: merge it.
+3. The tag starts `publish.yml`: checks, upload of the version to addons.mozilla.org, then GitHub
+   release.
+4. Mozilla approves the version, then Firefox updates the installed copies.
 
-Mozilla n'accepte une version qu'une fois : si une étape échoue après l'envoi, relancer
-uniquement les jobs en échec.
+Mozilla accepts a version only once: if a step fails after the upload, only re-run the failed jobs.
 
-### Réglages du dépôt
+### Repository settings
 
-| Réglage | Usage |
+| Setting | Purpose |
 | --- | --- |
-| `AMO_JWT_ISSUER`, `AMO_JWT_SECRET` (secrets de l'environnement `release`) | [Clés d'API Mozilla](https://addons.mozilla.org/developers/addon/api/key/) pour l'envoi des versions |
-| `DEV_SYNC_KEY` (secret) et deploy key en écriture | Report des releases sur `dev` |
-| Rulesets `Protect` (`main`) et `dev` | Check requis : `ci / frontend` |
+| `AMO_JWT_ISSUER`, `AMO_JWT_SECRET` (secrets of the `release` environment) | [Mozilla API keys](https://addons.mozilla.org/developers/addon/api/key/) used to upload versions |
+| `DEV_SYNC_KEY` (secret) and a deploy key with write access | Brings releases back to `dev` |
+| `Protect` (`main`) and `dev` rulesets | Required check: `ci / frontend` |
 
-Les workflows partagés viennent de [cyr-ius/.github](https://github.com/cyr-ius/.github), dont le
-guide « Ouvrir un nouveau dépôt » détaille ces réglages.
+The shared workflows come from [cyr-ius/.github](https://github.com/cyr-ius/.github), whose
+“Ouvrir un nouveau dépôt” guide (in French) details these settings.
