@@ -5,6 +5,20 @@ depuis la barre d'outils ou le panneau latéral. Firefox 140 ou plus récent.
 
 **[Installer depuis addons.mozilla.org](https://addons.mozilla.org/firefox/addon/nextcloud-talk/)**
 
+![Liste des conversations, conversation ouverte et création d'une conversation](icons/screenshot.png)
+
+## Fonctions
+
+- **Conversations** : recherche, filtre des non lues, favoris et brouillons.
+- **Messages** : réponses, mentions, réactions, modification et suppression.
+- **Création** : le bouton « + » crée une conversation de groupe, ou publique avec un accès par
+  lien et un mot de passe si le serveur le permet. Il est masqué si l'administrateur réserve la
+  création à d'autres groupes.
+- **Partage** : « Copier le lien » dans le menu des conversations publiques.
+- **Notifications** : un clic ouvre la conversation dans l'extension. Un bouton des paramètres
+  permet de les tester.
+- **Raccourci** : `Alt+Maj+T` ouvre l'extension.
+
 ## Données
 
 Vos identifiants et vos messages ne sont envoyés qu'au serveur Nextcloud saisi dans les paramètres
