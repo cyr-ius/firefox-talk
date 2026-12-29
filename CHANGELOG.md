@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.2.0](https://github.com/cyr-ius/firefox-talk/compare/3.1.1...3.2.0) (2026-12-29)
+
+
+### Features
+
+* create group and public conversations ([e336f22](https://github.com/cyr-ius/firefox-talk/commit/e336f22618549ce94d312f568772257413123cc1))
+* open notifications in the extension and add a test button ([75d9168](https://github.com/cyr-ius/firefox-talk/commit/75d9168890474030162930ff653f1b8544e7f47b))
+
 ## [3.1.1](https://github.com/cyr-ius/firefox-talk/compare/3.1.0...3.1.1) (2026-12-28)
 
 
